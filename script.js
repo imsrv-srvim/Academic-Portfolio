@@ -31,47 +31,6 @@ mobileMenu.querySelectorAll('a').forEach((link) => {
   });
 });
 
-// Typewriter Effect for Hero Headline
-const typewriterElement = document.getElementById('typewriter');
-const roles = [
-  'Corporate Sustainability & ESG Analyst',
-  'Corporate ESG & BRSR Compliance Specialist',
-  'Climate Finance & Carbon Markets',
-  'Student of Sustainability & Climate Change',
-  'Quantitative Environmental Analyst'
-];
-let roleIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-const typingSpeed = 80;
-const deletingSpeed = 40;
-const delayBetweenWords = 2000;
-
-function typeWriter() {
-  const currentRole = roles[roleIndex];
-
-  if (isDeleting) {
-    typewriterElement.textContent = currentRole.substring(0, charIndex - 1);
-    charIndex--;
-  } else {
-    typewriterElement.textContent = currentRole.substring(0, charIndex + 1);
-    charIndex++;
-  }
-
-  let currentSpeed = isDeleting ? deletingSpeed : typingSpeed;
-
-  if (!isDeleting && charIndex === currentRole.length) {
-    currentSpeed = delayBetweenWords;
-    isDeleting = true;
-  } else if (isDeleting && charIndex === 0) {
-    isDeleting = false;
-    roleIndex = (roleIndex + 1) % roles.length;
-    currentSpeed = 350;
-  }
-
-  setTimeout(typeWriter, currentSpeed);
-}
-
 // Project Filtering Logic
 const filterButtons = document.querySelectorAll('.project-filter-btn');
 const projectCards = document.querySelectorAll('#projects-grid > div');
@@ -246,6 +205,5 @@ function showFormStatus(msg, type) {
 
 // Window load init
 document.addEventListener('DOMContentLoaded', () => {
-  typeWriter();
   document.getElementById('year').textContent = new Date().getFullYear();
 });
