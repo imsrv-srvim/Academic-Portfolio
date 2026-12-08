@@ -281,12 +281,3 @@ html {
     transform: translateX(-50%);
   }
 }
-
-/* Hide scrollbars cleanly for horizontal photo carousel */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}

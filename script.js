@@ -203,24 +203,37 @@ function showFormStatus(msg, type) {
   }, 6000);
 }
 
-// Hero Horizontal Photo Carousel (Left-Right Scrolling)
-function scrollHeroCarousel(direction) {
-  const track = document.getElementById('hero-carousel');
-  if (!track) return;
-  const card = track.querySelector('.hero-slide');
-  const step = card ? card.offsetWidth + 20 : 320;
-  const maxScroll = track.scrollWidth - track.clientWidth;
+// Hero First-Look Scroll Transition (Smooth Parallax & Fade)
+function initHeroScrollTransition() {
+  const hero = document.getElementById('hero');
+  const heroBg = document.getElementById('hero-bg');
+  const heroContent = document.getElementById('hero-content');
+  if (!hero || !heroBg || !heroContent) return;
 
-  if (direction > 0 && track.scrollLeft >= maxScroll - 10) {
-    track.scrollTo({ left: 0, behavior: 'smooth' });
-  } else if (direction < 0 && track.scrollLeft <= 10) {
-    track.scrollTo({ left: maxScroll, behavior: 'smooth' });
-  } else {
-    track.scrollBy({ left: direction * step, behavior: 'smooth' });
+  let ticking = false;
+  function updateHeroOnScroll() {
+    const scrollY = window.scrollY;
+    const heroHeight = hero.offsetHeight || window.innerHeight;
+    const progress = Math.min(Math.max(scrollY / heroHeight, 0), 1);
+
+    heroBg.style.transform = `translate3d(0, ${scrollY * 0.35}px, 0) scale(${1 + progress * 0.08})`;
+    heroBg.style.opacity = String(Math.max(1 - progress * 0.9, 0.1));
+
+    heroContent.style.transform = `translate3d(0, ${-progress * 36}px, 0)`;
+    heroContent.style.opacity = String(Math.max(1 - progress * 1.25, 0));
+    ticking = false;
   }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateHeroOnScroll);
+      ticking = true;
+    }
+  }, { passive: true });
 }
 
 // Window load init
 document.addEventListener('DOMContentLoaded', () => {
+  initHeroScrollTransition();
   document.getElementById('year').textContent = new Date().getFullYear();
 });
