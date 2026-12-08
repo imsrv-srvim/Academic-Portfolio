@@ -203,6 +203,23 @@ function showFormStatus(msg, type) {
   }, 6000);
 }
 
+// Hero Horizontal Photo Carousel (Left-Right Scrolling)
+function scrollHeroCarousel(direction) {
+  const track = document.getElementById('hero-carousel');
+  if (!track) return;
+  const card = track.querySelector('.hero-slide');
+  const step = card ? card.offsetWidth + 20 : 320;
+  const maxScroll = track.scrollWidth - track.clientWidth;
+
+  if (direction > 0 && track.scrollLeft >= maxScroll - 10) {
+    track.scrollTo({ left: 0, behavior: 'smooth' });
+  } else if (direction < 0 && track.scrollLeft <= 10) {
+    track.scrollTo({ left: maxScroll, behavior: 'smooth' });
+  } else {
+    track.scrollBy({ left: direction * step, behavior: 'smooth' });
+  }
+}
+
 // Window load init
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('year').textContent = new Date().getFullYear();

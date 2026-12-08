@@ -172,8 +172,8 @@
   </header>
 
   <!-- Hero Section -->
-  <section id="hero" class="relative min-h-[calc(100vh-4.5rem)] flex items-center justify-center py-20 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-5xl mx-auto text-center space-y-8">
+  <section id="hero" class="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto text-center space-y-8">
       
       <!-- Availability pill -->
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100/70 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800/80 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm font-semibold shadow-xs">
@@ -182,7 +182,7 @@
       </div>
 
       <!-- Main Heading & Name -->
-      <div class="space-y-4">
+      <div class="space-y-3">
         <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           Chhabila <span class="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-500 bg-clip-text text-transparent">Chhatria</span>
         </h1>
@@ -192,7 +192,7 @@
       </div>
 
       <!-- CTA Action Buttons -->
-      <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+      <div class="flex flex-wrap items-center justify-center gap-4">
         <a href="#projects" class="px-6 py-3.5 rounded-2xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 shadow-xl shadow-emerald-600/25 active:scale-95 transition-all flex items-center gap-2">
           <span>Explore Research Vault</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -205,6 +205,81 @@
           <i data-lucide="book-open" class="w-4 h-4"></i>
           <span>Read My Story</span>
         </a>
+      </div>
+
+      <!-- Horizontal Left-Right Scrolling Photo Strip -->
+      <div class="relative pt-4 text-left">
+        <div class="flex items-center justify-between mb-3 px-1">
+          <span class="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            My Journey in Pictures
+          </span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="scrollHeroCarousel(-1)" aria-label="Scroll left" class="w-9 h-9 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 flex items-center justify-center shadow-xs transition-all active:scale-95">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button type="button" onclick="scrollHeroCarousel(1)" aria-label="Scroll right" class="w-9 h-9 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 flex items-center justify-center shadow-xs transition-all active:scale-95">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="hero-carousel" class="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2">
+          
+          <!-- Slide 1: Village in Kalahandi (First Photo) -->
+          <div class="hero-slide snap-start flex-shrink-0 w-[270px] sm:w-[320px] md:w-[350px] h-[360px] sm:h-[420px] relative rounded-3xl overflow-hidden shadow-xl ring-1 ring-slate-200/80 dark:ring-white/10 cursor-pointer group" onclick="openLightbox('hero_village_kalahandi.jpg', 'My Village · Bandhakana, Kalahandi, Odisha')">
+            <img src="hero_village_kalahandi.jpg" alt="Bandhakana Village, Kalahandi, Odisha" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-5">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-300">Home</span>
+              <h3 class="text-white font-bold text-sm sm:text-base">My Village · Kalahandi, Odisha</h3>
+            </div>
+          </div>
+
+          <!-- Slide 2: Childhood Friends -->
+          <div class="hero-slide snap-start flex-shrink-0 w-[270px] sm:w-[320px] md:w-[350px] h-[360px] sm:h-[420px] relative rounded-3xl overflow-hidden shadow-xl ring-1 ring-slate-200/80 dark:ring-white/10 cursor-pointer group" onclick="openLightbox('gallery_childhood_friends.jpg', 'My Childhood Friends · Kalahandi, Odisha')">
+            <img src="gallery_childhood_friends.jpg" alt="Childhood Friends in Kalahandi" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-5">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-300">Roots</span>
+              <h3 class="text-white font-bold text-sm sm:text-base">Childhood Friends · Kalahandi</h3>
+            </div>
+          </div>
+
+          <!-- Slide 3: Plantation Drive -->
+          <div class="hero-slide snap-start flex-shrink-0 w-[270px] sm:w-[320px] md:w-[350px] h-[360px] sm:h-[420px] relative rounded-3xl overflow-hidden shadow-xl ring-1 ring-slate-200/80 dark:ring-white/10 cursor-pointer group" onclick="openLightbox('gallery_plantation_drive.jpg', 'Plantation Drive at Nalanda Academy')">
+            <img src="gallery_plantation_drive.jpg" alt="Plantation Drive" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-5">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-300">Action</span>
+              <h3 class="text-white font-bold text-sm sm:text-base">Plantation Drive · Nalanda Academy</h3>
+            </div>
+          </div>
+
+          <!-- Slide 4: First Prize in Speech -->
+          <div class="hero-slide snap-start flex-shrink-0 w-[270px] sm:w-[320px] md:w-[350px] h-[360px] sm:h-[420px] relative rounded-3xl overflow-hidden shadow-xl ring-1 ring-slate-200/80 dark:ring-white/10 cursor-pointer group" onclick="openLightbox('gallery_speech_prize.jpg', 'First Prize in Speech Competition')">
+            <img src="gallery_speech_prize.jpg" alt="First Prize in Speech" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-5">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Achievement</span>
+              <h3 class="text-white font-bold text-sm sm:text-base">First Prize · Speech Competition</h3>
+            </div>
+          </div>
+
+          <!-- Slide 5: Teaching Practice -->
+          <div class="hero-slide snap-start flex-shrink-0 w-[270px] sm:w-[320px] md:w-[350px] h-[360px] sm:h-[420px] relative rounded-3xl overflow-hidden shadow-xl ring-1 ring-slate-200/80 dark:ring-white/10 cursor-pointer group" onclick="openLightbox('gallery_teaching_practice.jpg', 'Teaching Practice')">
+            <img src="gallery_teaching_practice.jpg" alt="Teaching Practice" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-5">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-teal-300">Education</span>
+              <h3 class="text-white font-bold text-sm sm:text-base">Teaching Practice</h3>
+            </div>
+          </div>
+
+          <!-- Slide 6: Community Outreach -->
+          <div class="hero-slide snap-start flex-shrink-0 w-[270px] sm:w-[320px] md:w-[350px] h-[360px] sm:h-[420px] relative rounded-3xl overflow-hidden shadow-xl ring-1 ring-slate-200/80 dark:ring-white/10 cursor-pointer group" onclick="openLightbox('gallery_orphanage_visit.jpg', 'Community Outreach')">
+            <img src="gallery_orphanage_visit.jpg" alt="Community Outreach" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-5">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-rose-300">Community</span>
+              <h3 class="text-white font-bold text-sm sm:text-base">Community Outreach</h3>
+            </div>
+          </div>
+
+        </div>
       </div>
 
     </div>
