@@ -105,6 +105,24 @@ function openDocViewer(pdfUrl, title) {
   document.body.style.overflow = 'hidden';
 }
 
+function openHtmlViewer(htmlUrl, title) {
+  const modal = document.getElementById('doc-modal');
+  const iframe = document.getElementById('doc-iframe');
+  const titleElem = document.getElementById('doc-title');
+  const reqBtn = document.getElementById('req-full-btn');
+
+  iframe.src = htmlUrl;
+  titleElem.textContent = title || 'Interactive HTML Work';
+
+  if (reqBtn) {
+    reqBtn.style.display = 'none';
+  }
+
+  modal.classList.add('opacity-100', 'pointer-events-auto');
+  modal.classList.remove('opacity-0', 'pointer-events-none');
+  document.body.style.overflow = 'hidden';
+}
+
 function closeDocViewer() {
   const modal = document.getElementById('doc-modal');
   const iframe = document.getElementById('doc-iframe');
