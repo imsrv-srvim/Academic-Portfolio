@@ -96,7 +96,7 @@ function openDocViewer(pdfUrl, title) {
       reqBtn.style.display = 'none';
     } else {
       reqBtn.style.display = 'inline-flex';
-      reqBtn.href = `mailto:chhatria.chhabila25_ccs@apu.edu.in?subject=Request%20for%20Full%20Study:%20${encodeURIComponent(title)}&body=Hi%20Chhabila,%0A%0AI%20am%20interested%20in%20reviewing%20the%20complete%20research%20report%20for:%20${encodeURIComponent(title)}.%0A%0ARegards,`;
+      reqBtn.href = `mailto:chhabilawork28@gmail.com?subject=Request%20for%20Full%20Study:%20${encodeURIComponent(title)}&body=Hi%20Chhabila,%0A%0AI%20am%20interested%20in%20reviewing%20the%20complete%20research%20report%20for:%20${encodeURIComponent(title)}.%0A%0ARegards,`;
     }
   }
 
@@ -161,12 +161,12 @@ function copyToClipboard(text, message) {
   });
 }
 
-// Contact Form Handler
+// Contact Form Handler (Live Email Delivery via FormSubmit)
 const contactForm = document.getElementById('contact-form');
 const formStatus = document.getElementById('form-status');
 const submitBtn = document.getElementById('submit-btn');
 
-contactForm.addEventListener('submit', (e) => {
+contactForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const name = document.getElementById('name').value.trim();
@@ -185,24 +185,51 @@ contactForm.addEventListener('submit', (e) => {
       <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
       <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
     </svg>
-    <span>Sending inquiry...</span>
+    <span>Sending message...</span>
   `;
 
-  setTimeout(() => {
+  try {
+    const response = await fetch('https://formsubmit.co/ajax/chhabilawork28@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        _replyto: email,
+        _subject: `[chhabila.com] ${topic} — from ${name}`,
+        topic: topic,
+        message: message,
+        _template: 'table'
+      })
+    });
+
+    const data = await response.json();
+
+    if (response.ok && (data.success === 'true' || data.success === true)) {
+      showFormStatus(
+        `Thank you, ${name}! Your message regarding "${topic}" has been sent directly to Chhabila. I will reply to ${email} soon.`,
+        'success'
+      );
+      contactForm.reset();
+    } else {
+      throw new Error(data.message || 'Submission failed');
+    }
+  } catch (err) {
+    showFormStatus(
+      'Could not send right now. Please email chhabilawork28@gmail.com directly.',
+      'error'
+    );
+  } finally {
     submitBtn.disabled = false;
     submitBtn.innerHTML = `
       <i data-lucide="send" class="w-4 h-4"></i>
       <span>Send Message</span>
     `;
     lucide.createIcons();
-
-    showFormStatus(
-      `Thank you, ${name}! Your inquiry regarding "${topic}" has been transmitted. I will respond to ${email} promptly.`,
-      'success'
-    );
-
-    contactForm.reset();
-  }, 1200);
+  }
 });
 
 function showFormStatus(msg, type) {
